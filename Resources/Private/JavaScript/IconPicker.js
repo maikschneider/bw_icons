@@ -41,6 +41,8 @@ class IconPicker extends Core.Plugin {
       return
     }
 
+    const editor = this.editor
+
     if (selectedIcon.isFontIcon) {
       editor.model.change(writer => {
         const newIcon = writer.createElement('typo3fonticon', {
