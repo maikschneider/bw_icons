@@ -63,7 +63,7 @@
     }
 
     function onModalSave(event, modal) {
-        currentIcon = window.parent.frames.list_frame.window.SELECTED_ICON ?? null
+        currentIcon = modal.querySelector('bw-icon-wizard')?.selectedIcon ?? null
         itemFormElValue = currentIcon ? currentIcon.value : ''
         modal.hideModal()
     }

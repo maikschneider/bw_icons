@@ -34,9 +34,8 @@ class IconPicker extends Core.Plugin {
   }
 
   onModalSave(modal) {
+    const selectedIcon = modal.querySelector('bw-icon-wizard')?.selectedIcon ?? null
     modal.hideModal()
-
-    const selectedIcon = window.parent.frames.list_frame.window.SELECTED_ICON ?? null
     if (!selectedIcon) {
       return
     }

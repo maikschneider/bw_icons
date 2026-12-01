@@ -23,7 +23,7 @@
     let hasError = $state(false)
 
     onMount(() => {
-        window.parent.frames.list_frame.window.SELECTED_ICON = null;
+        $host().selectedIcon = null;
         getIcon('actions-close');
         getIcon('spinner-circle', 'large');
         getIcon('actions-filter');
@@ -202,7 +202,7 @@
                                 onclick={(e) => {
                             e.preventDefault();
                             selectedIcon = icon;
-                            window.parent.frames.list_frame.window.SELECTED_ICON = {...icon, markup: tabs[activeTab]?.markup ?? null};
+                            $host().selectedIcon = {...icon, markup: tabs[activeTab]?.markup ?? null};
                         }}>
                                 {#if icon.isFontIcon}
                                     <span class="img-thumbnail">
