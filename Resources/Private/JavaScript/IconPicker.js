@@ -33,8 +33,8 @@ class IconPicker extends Core.Plugin {
     return 0
   }
 
-  onModalSave() {
-    window.parent.TYPO3.Modal.dismiss()
+  onModalSave(modal) {
+    modal.hideModal()
 
     const selectedIcon = window.parent.frames.list_frame.window.SELECTED_ICON ?? null
     if (!selectedIcon) {
@@ -87,14 +87,14 @@ class IconPicker extends Core.Plugin {
           name: 'dismiss',
           icon: 'actions-close',
           text: window.parent.TYPO3.lang['button.cancel'],
-          trigger: () => window.parent.TYPO3.Modal.dismiss(),
+          trigger: (event, modal) => modal.hideModal(),
         },
         {
           btnClass: 'btn-primary',
           name: 'save',
           icon: 'actions-document-save',
           text: window.parent.TYPO3.lang['icon_wizard_save'],
-          trigger: this.onModalSave.bind(this),
+          trigger: (event, modal) => this.onModalSave(modal),
         },
       ],
       content: html`
