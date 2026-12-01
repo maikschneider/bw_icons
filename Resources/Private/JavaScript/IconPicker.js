@@ -78,6 +78,7 @@ class IconPicker extends Core.Plugin {
   openWizardModal() {
     const itemFormElName = 'typo3icon';
     const wizardConfig = JSON.stringify(this.getWizardConfig());
+    const lang = top.TYPO3.lang;
 
     Modal.advanced({
       additionalCssClasses: ['modal-bw-icon'],
@@ -86,14 +87,14 @@ class IconPicker extends Core.Plugin {
           btnClass: 'btn-default',
           name: 'dismiss',
           icon: 'actions-close',
-          text: window.parent.TYPO3.lang['button.cancel'],
+          text: lang['button.cancel'],
           trigger: (event, modal) => modal.hideModal(),
         },
         {
           btnClass: 'btn-primary',
           name: 'save',
           icon: 'actions-document-save',
-          text: window.parent.TYPO3.lang['icon_wizard_save'],
+          text: lang['icon_wizard_save'],
           trigger: (event, modal) => this.onModalSave(modal),
         },
       ],
@@ -101,7 +102,7 @@ class IconPicker extends Core.Plugin {
         <bw-icon-wizard
           class="w-100" itemFormElName="${itemFormElName}" wizardConfig="${wizardConfig}" itemFormElValue=""></bw-icon-wizard>`,
       size: Modal.sizes.large,
-      title: window.parent.TYPO3.lang['icon_wizard_title'],
+      title: lang['icon_wizard_title'],
       staticBackdrop: true
     })
   }
