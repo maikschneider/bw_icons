@@ -86,11 +86,13 @@ test.describe('Rich text editor', () => {
 
     await selectIcon(page, frame, 1);
     await page.locator('.modal .btn-primary').click();
+    await expect(page.locator('.modal bw-icon-wizard')).toHaveCount(0);
     await expect(insertedIcons(frame, 0)).toHaveCount(0);
     await expect(insertedIcons(frame, 1)).toHaveCount(1);
 
     await selectIcon(page, frame, 0);
     await page.locator('.modal .btn-primary').click();
+    await expect(page.locator('.modal bw-icon-wizard')).toHaveCount(0);
     await expect(insertedIcons(frame, 0)).toHaveCount(1);
     await expect(insertedIcons(frame, 1)).toHaveCount(1);
   });
