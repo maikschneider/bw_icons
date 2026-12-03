@@ -62,10 +62,10 @@
         }
     }
 
-    function onModalSave() {
-        currentIcon = window.parent.frames.list_frame.window.SELECTED_ICON ?? null
+    function onModalSave(event, modal) {
+        currentIcon = modal.querySelector('bw-icon-wizard')?.selectedIcon ?? null
         itemFormElValue = currentIcon ? currentIcon.value : ''
-        window.parent.TYPO3.Modal.dismiss()
+        modal.hideModal()
     }
 
     function onButtonClick(e) {
@@ -79,7 +79,7 @@
                     name: 'dismiss',
                     icon: 'actions-close',
                     text: TYPO3.lang['button.cancel'],
-                    trigger: () => window.parent.TYPO3.Modal.dismiss(),
+                    trigger: (event, modal) => modal.hideModal(),
                 },
                 {
                     btnClass: 'btn-primary',

@@ -57,6 +57,21 @@ test.describe('Wizard modal', () => {
     ).toHaveValue(APPLE_ICON);
   });
 
+  test('cancel closes the wizard without changing the field', async ({ page }) => {
+    await openRecord(page, 'pages', 1);
+    const wizard = await openWizardModal(page);
+
+    await expect(wizard.locator('.icon-grid-item').first()).toBeVisible({ timeout: 30000 });
+    await wizard.locator('.icon-grid-item img[alt="actions-brand-apple"]').click();
+
+    await page.locator('.modal .btn-default').click();
+
+    await expect(page.locator('.modal bw-icon-wizard')).toHaveCount(0);
+    await expect(
+      contentFrame(page).locator('input[name="data[pages][1][tx_bwicons_icon]"]')
+    ).toHaveValue('');
+  });
+
   test('search filters the icon grid', async ({ page }) => {
     await openRecord(page, 'pages', 1);
     const wizard = await openWizardModal(page);

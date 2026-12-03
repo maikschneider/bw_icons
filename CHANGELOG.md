@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **RTE preset `IconPicker.yaml` declares its CKEditor module with its exports** (`{ module: …, exports: ['default'] }`), the documented form. Consumers that read every `importModules` entry as array, like the TYPO3 14 visual editor, failed on the plain string.
+- **RTE icon picker works in the visual editor** ([#162](https://github.com/maikschneider/bw_icons/issues/162)).
 
 ## [5.0.0] - 2026-11-26
 
