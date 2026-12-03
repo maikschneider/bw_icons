@@ -7,10 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.0.1] - 2026-12-03
+
 ### Fixed
 
-- **RTE preset `IconPicker.yaml` declares its CKEditor module with its exports** (`{ module: …, exports: ['default'] }`), the documented form. Consumers that read every `importModules` entry as array, like the TYPO3 14 visual editor, failed on the plain string.
-- **RTE icon picker works in the visual editor** ([#162](https://github.com/maikschneider/bw_icons/issues/162)).
+- **RTE preset `IconPicker.yaml` declares its CKEditor module with its exports** (`{ module: …, exports: ['default'] }`), the documented form. Consumers that read every `importModules` entry as array, like the TYPO3 14 visual editor, failed on the plain string ([#158](https://github.com/maikschneider/bw_icons/pull/158)).
+- **RTE icon picker works in the visual editor.** Save and cancel close the wizard, the modal shows its labels, and the icon is inserted into the editor that opened the wizard, also with several rich text fields on one page ([#162](https://github.com/maikschneider/bw_icons/issues/162), [#163](https://github.com/maikschneider/bw_icons/pull/163), by Christoph Traser).
 
 ## [5.0.0] - 2026-11-26
 
@@ -46,5 +48,6 @@ TYPO3 14 release. See the [upgrade guide](https://docs.typo3.org/p/blueways/bw-i
 
 Release notes of 4.3.2 and earlier: [GitHub releases](https://github.com/maikschneider/bw_icons/releases).
 
-[Unreleased]: https://github.com/maikschneider/bw_icons/compare/5.0.0...HEAD
+[Unreleased]: https://github.com/maikschneider/bw_icons/compare/5.0.1...HEAD
+[5.0.1]: https://github.com/maikschneider/bw_icons/compare/5.0.0...5.0.1
 [5.0.0]: https://github.com/maikschneider/bw_icons/compare/4.3.2...5.0.0
